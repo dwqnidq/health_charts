@@ -19,6 +19,9 @@ export default {
       borderRadius: {
         'xl': '1rem',
         '2xl': '1.5rem',
+      },
+      screen: {
+        'xs': '480px',
       }
     },
   },
