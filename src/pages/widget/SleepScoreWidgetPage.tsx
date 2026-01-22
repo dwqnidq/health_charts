@@ -9,8 +9,8 @@ import { extractTimeValues, JSONParse } from '@/utils';
 
 
 const PAGE_OPTION = {
-  pageId: 'sleep-reports',
-  pageName: '睡眠报告卡片',
+  pageId: 'sleep-score',
+  pageName: '睡眠评分卡片',
 }
 
 function Tag ({
@@ -21,7 +21,7 @@ function Tag ({
   </span>
 }
 
-export default function SleepReportWidgetPage () {
+export function SleepScoreWidgetPage () {
   const [sleepReportInfo, setSleepReportInfo] = useState<any>({});
   const { t } = useTranslation();
   const { onData, send } = useNativeBridge(PAGE_OPTION);
