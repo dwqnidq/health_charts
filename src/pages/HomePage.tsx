@@ -54,6 +54,7 @@ export function HomePage() {
         { path: '/widget/questionnaire', label: '问卷 Widget', icon: FileText, color: EMOTION_COLOR, alphaColor: EMOTION_COLOR_ALPHA },
         { path: '/widget/sleep-score', label: '睡眠评分卡片 Widget', icon: FileText, color: EMOTION_COLOR, alphaColor: EMOTION_COLOR_ALPHA },
         { path: '/widget/weekly-health-score', label: '周报健康得分 Widget', icon: FileText, color: EMOTION_COLOR, alphaColor: EMOTION_COLOR_ALPHA },
+        { path: '/widget/vital-signs', label: '体征指标卡片 Widget', icon: FileText, color: EMOTION_COLOR, alphaColor: EMOTION_COLOR_ALPHA },
       ],
     },
   ]

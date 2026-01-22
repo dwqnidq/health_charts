@@ -30,6 +30,9 @@ import { SleepScoreWidgetPage } from '@/pages/widget/SleepScoreWidgetPage'
 // Weekly Health Score Widget Page
 import { WeeklyHealthScorePage } from '@/pages/widget/WeeklyHealthScorePage'
 
+// Vital Signs Widget Page
+import { VitalSignsWidgetPage } from '@/pages/widget/VitalSignsWidgetPage'
+
 // Healthy Page
 import { HealthyPage } from '@/pages/details/HealthyPage'
 
@@ -155,6 +158,9 @@ function App() {
             {/* Weekly Health Score Widget */}
             <Route path="/widget/weekly-health-score" element={<WeeklyHealthScorePage />} />
             
+            {/* Vital Signs Widget */}
+            <Route path="/widget/vital-signs" element={<VitalSignsWidgetPage />} />
+
             {/* 404 Fallback */}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
