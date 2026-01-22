@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react';
 import { WidgetLayout } from '@/layouts/WidgetLayout';
 import { useNativeBridge } from '@/hooks/useNativeBridge';
 import iconImage from '@/assets/weekly score.svg';
-import sleepIcon from '@/assets/sleep.webp';
-import exerciseIcon from '@/assets/exercise.webp';
-import dietaryIcon from '@/assets/dietary.webp';
+import sleepIcon from '@/assets/sleep.svg';
+import exerciseIcon from '@/assets/exercise.svg';
+import dietaryIcon from '@/assets/dietary .svg';
 
 interface BottmCardProps {
 	hexColor: string;
