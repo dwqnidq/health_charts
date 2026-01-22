@@ -24,6 +24,9 @@ import { MusicWidgetPage } from '@/pages/widget/MusicWidgetPage'
 // Questionnaire Widget Page
 import { QuestionnaireWidgetPage } from '@/pages/widget/QuestionnaireWidgetPage'
 
+// Sleep Score Widget Page
+import { SleepScoreWidgetPage } from '@/pages/widget/SleepScoreWidgetPage'
+
 // Healthy Page
 import { HealthyPage } from '@/pages/details/HealthyPage'
 
@@ -142,6 +145,9 @@ function App() {
 
             {/* Questionnaire Widget */}
             <Route path="/widget/questionnaire" element={<QuestionnaireWidgetPage />} />
+
+            {/* Sleep Score Widget */}
+            <Route path="/widget/sleep-score" element={<SleepScoreWidgetPage />} />
 
             {/* 404 Fallback */}
             <Route path="*" element={<Navigate to="/" replace />} />
