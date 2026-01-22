@@ -1,6 +1,9 @@
 import { WidgetLayout } from '@/layouts/WidgetLayout';
 import { useEffect, useState, useRef } from 'react';
 import { apiClient } from '@/services/api';
+import { Loader2 } from 'lucide-react';
+import { JSONParse } from '@/utils';
+import { useNativeBridge } from '@/hooks/useNativeBridge';
 
 // 问卷问题
 interface QuestionItem {
@@ -33,7 +36,12 @@ type ChooseItem = OptionItem & {
 	value?: string;
 };
 
-export function QuestionnaireWidgetPage() {
+const PAGE_OPTION = {
+	pageId: 'questionnaire',
+	pageName: '问卷',
+}
+
+export function QuestionnaireWidgetPage () {
 	const cardRef = useRef<HTMLDivElement>(null);
 	const [questions, setQuestions] = useState<QuestionItem[]>([]);
 	const [moveDistance, setMoveDistance] = useState<number>(0);
@@ -50,6 +58,18 @@ export function QuestionnaireWidgetPage() {
 	>(new Map());
 	const newQuestionIndexRef = useRef<number>(1);
 	const isComplete = useRef<boolean>(false);
+	const { onData, send } = useNativeBridge(PAGE_OPTION);
+
+	useEffect(() => {
+		onData((data: any) => {
+			const questionnaireData = JSONParse(data);
+			if (!questionnaireData) {
+				console.log('questionnaireData is null');
+				return;
+			}
+			setQuestions(questionnaireData as QuestionItem[]);
+		})
+	}, [onData])
 
 	// 更新选择状态的辅助函数
 	const updateChoose = (questionId: string, newChoose: ChooseItem[]) => {
@@ -68,42 +88,43 @@ export function QuestionnaireWidgetPage() {
 	useEffect(() => {
 		newQuestionIndexRef.current = currentQuestionIndex;
 	}, [currentQuestionIndex]);
-	// 获取问卷和问题
-	useEffect(() => {
-		try {
-			// 获取问卷列表
-			apiClient({
-				method: 'GET',
-				url: '/questionnaire/list',
-			}).then((res) => {
-				const result = res.data.data.list;
-				if (result) {
-					setQuestions(result);
-					// 初始化每个问题的输入框显示状态
-					const newIsShowInput = result.map(() => false);
-					setIsShowInput(newIsShowInput);
-					// 初始化选择状态
-					const newChooseMap = new Map();
-					result.forEach((question: QuestionItem, index: number) => {
-						const isMultiSelect = question.is_multi_select;
-						const MaxSelectCount = question.max_select_count;
-						const maxChooseCount = isMultiSelect
-							? !MaxSelectCount || MaxSelectCount === 0
-								? -1
-								: MaxSelectCount
-							: 1;
-						newChooseMap.set(question._id, {
-							maxChooseCount,
-							choose: [],
-						});
-					});
-					setChoose(newChooseMap);
-				}
-			});
-		} catch (error) {
-			console.log('获取问卷列表失败');
-		}
-	}, []);
+
+	// // 获取问卷和问题
+	// useEffect(() => {
+	// 	try {
+	// 		// 获取问卷列表
+	// 		apiClient({
+	// 			method: 'GET',
+	// 			url: '/questionnaire/list',
+	// 		}).then((res) => {
+	// 			const result = res.data.data.list;
+	// 			if (result) {
+	// 				setQuestions(result);
+	// 				// 初始化每个问题的输入框显示状态
+	// 				const newIsShowInput = result.map(() => false);
+	// 				setIsShowInput(newIsShowInput);
+	// 				// 初始化选择状态
+	// 				const newChooseMap = new Map();
+	// 				result.forEach((question: QuestionItem, index: number) => {
+	// 					const isMultiSelect = question.is_multi_select;
+	// 					const MaxSelectCount = question.max_select_count;
+	// 					const maxChooseCount = isMultiSelect
+	// 						? !MaxSelectCount || MaxSelectCount === 0
+	// 							? -1
+	// 							: MaxSelectCount
+	// 						: 1;
+	// 					newChooseMap.set(question._id, {
+	// 						maxChooseCount,
+	// 						choose: [],
+	// 					});
+	// 				});
+	// 				setChoose(newChooseMap);
+	// 			}
+	// 		});
+	// 	} catch (error) {
+	// 		console.log('获取问卷列表失败');
+	// 	}
+	// }, []);
 
 	// 提交问题答案
 	const submitQuestion = () => {
@@ -348,7 +369,7 @@ export function QuestionnaireWidgetPage() {
 					</div>
 
 					{/* 问卷选项 */}
-					<div className="w-full bg-[#F2F1EF]  option-card  p-[60px]">
+					<div className="w-full bg-[#F2F1EF]  option-card  p-15">
 						<div className="w-full">
 							<div>
 								<span className="ml-4 sm:ml-8 md:ml-14 text-xl sm:text-2xl md:text-3xl text-[#918D8A]">
@@ -357,7 +378,7 @@ export function QuestionnaireWidgetPage() {
 							</div>
 							<div className="w-full space-y-4">
 								{/* 第一行：只显示选项 */}
-								<div className="w-full grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[30px]">
+								<div className="w-full grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7.5">
 									{question.options.map((option, optionIndex) => (
 										<span
 											key={option.option_id}
@@ -366,7 +387,7 @@ export function QuestionnaireWidgetPage() {
 											data-option_index={optionIndex}
 											data-option_id={option.option_id}
 											data-is_input_enabled={option?.is_input_enabled || 'false'}
-											className="w-full text-xl sm:text-2xl md:text-3xl flex flex-auto items-center justify-center bg-white border-4 border-white mt-4 sm:mt-6 md:mt-8 py-4 sm:py-8 md:py-[40px] px-4 sm:px-8 md:px-[45px] border-radius-25 transition-all"
+											className="w-full text-xl sm:text-2xl md:text-3xl flex flex-auto items-center justify-center bg-white border-4 border-white mt-4 sm:mt-6 md:mt-8 py-4 sm:py-8 md:py-10 px-4 sm:px-8 md:px-11.25 border-radius-25 transition-all"
 										>
 											{option.option_text}
 										</span>
@@ -388,7 +409,7 @@ export function QuestionnaireWidgetPage() {
 						</div>
 					</div>
 					{/* next按钮 */}
-					<div className="mt-16 sm:mt-24 md:mt-36 mb-4 sm:mb-8 md:mb-14 lg:mb-[14.375rem] relative">
+					<div className="mt-16 sm:mt-24 md:mt-36 mb-4 sm:mb-8 md:mb-14 lg:mb-57.5 relative">
 						{currentQuestionIndex ? (
 							<button
 								onClick={previousQuestion}
@@ -425,11 +446,11 @@ export function QuestionnaireWidgetPage() {
 	});
 	return (
 		<WidgetLayout>
-			<div className="w-full py-0 px-[60px] bg-[#F8F8F8FF]">
-				<div className="w-full overflow-hidden flex">
+			<div className={`w-full py-0 px-15 min-h-100 bg-[#F8F8F8FF] ${questions.length ? '' : 'flex items-center justify-center'}`}>
+				{questions.length ? (<div className="w-full overflow-hidden flex">
 					{/* 问题卡片 及其选项 */}
 					{questionsItems}
-				</div>
+				</div>) : <Loader2 className="w-12 h-12 animate-spin" />}
 			</div>
 		</WidgetLayout>
 	);
