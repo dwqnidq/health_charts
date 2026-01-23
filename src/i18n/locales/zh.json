@@ -274,6 +274,12 @@
       "defaultOverview": "本周您的营养摄入整体均衡。总热量摄入略有波动，但保持在目标范围内。",
       "defaultHighlights": "分析显示您的蛋白质摄入保持稳定，但周末脂肪摄入略有超标。建议增加蔬菜摄入以平衡微量元素。",
       "anomalyAlert": "异常警报"
+    },
+    "weeklyHealth": {
+      "weeklyHealthScore": "每周健康评分",
+      "sleepDuration": "睡眠时长",
+      "exercise": "锻炼",
+      "dietary": "营养"
     }
   },
   "daily": {
