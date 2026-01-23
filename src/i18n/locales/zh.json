@@ -273,7 +273,13 @@
       "weeklyOverview": "周报概览",
       "defaultOverview": "本周您的营养摄入整体均衡。总热量摄入略有波动，但保持在目标范围内。",
       "defaultHighlights": "分析显示您的蛋白质摄入保持稳定，但周末脂肪摄入略有超标。建议增加蔬菜摄入以平衡微量元素。",
-      "anomalyAlert": "异常警报"
+      "anomalyAlert": "异常警报",
+      "nutritionScore": "营养评分",
+			"totalCalories": "总热量",
+			"mealIntake": "本餐摄入",
+			"totalDay": "全天累计",
+			"recommendedIntake": "建议摄入",
+      "exceed": "超越"
     },
     "weeklyHealth": {
       "weeklyHealthScore": "每周健康评分",

@@ -55,6 +55,7 @@ export function HomePage() {
         { path: '/widget/sleep-score', label: '睡眠评分卡片 Widget', icon: FileText, color: EMOTION_COLOR, alphaColor: EMOTION_COLOR_ALPHA },
         { path: '/widget/weekly-health-score', label: '周报健康得分 Widget', icon: FileText, color: EMOTION_COLOR, alphaColor: EMOTION_COLOR_ALPHA },
         { path: '/widget/vital-signs', label: '体征指标卡片 Widget', icon: FileText, color: EMOTION_COLOR, alphaColor: EMOTION_COLOR_ALPHA },
+        { path: '/widget/nutrition-intake', label: '营养摄入卡片 Widget', icon: FileText, color: EMOTION_COLOR, alphaColor: EMOTION_COLOR_ALPHA },
       ],
     },
   ]

@@ -277,7 +277,13 @@
       "weeklyOverview": "Weekly Overview",
       "defaultOverview": "Your nutritional intake is generally balanced. Total calorie intake fluctuates slightly but remains within the target range.",
       "defaultHighlights": "The analysis shows that your protein intake has been consistent, but there was a slight excess in fat consumption over the weekend. We recommend increasing vegetable intake to balance the micronutrients.",
-      "anomalyAlert": "Anomaly alert"
+      "anomalyAlert": "Anomaly alert",
+      "nutritionScore": "Nutrition Score",
+			"totalCalories": "Total Calories (kcal)",
+			"mealIntake": "This meal intake",
+			"totalDay": "Total daily intake",
+			"recommendedIntake": "Recommended intake",
+      "exceed": "Exceed"
     },
     "weeklyHealth": {
       "weeklyHealthScore": "Weekly Health Score",
