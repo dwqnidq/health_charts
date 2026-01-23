@@ -36,6 +36,9 @@ import { VitalSignsWidgetPage } from '@/pages/widget/VitalSignsWidgetPage'
 // Nutrition Intake Widget Page
 import { NutritionIntakeWidgetPage } from '@/pages/widget/NutritionIntakeWidgetPage'
 
+// Sleep Fatigue Comparison Widget Page
+import { SleepFatigueComparisonWidgetPage } from '@/pages/widget/SleepFatigueComparisonWidgetPage'
+
 // Healthy Page
 import { HealthyPage } from '@/pages/details/HealthyPage'
 
@@ -166,6 +169,9 @@ function App() {
 
             {/* Nutrition Intake Widget */}
             <Route path="/widget/nutrition-intake" element={<NutritionIntakeWidgetPage />} />
+            
+            {/* Sleep Fatigue Comparison Widget */}
+            <Route path="/widget/sleep-fatigue-comparison" element={<SleepFatigueComparisonWidgetPage />} />
             
             {/* 404 Fallback */}
             <Route path="*" element={<Navigate to="/" replace />} />
