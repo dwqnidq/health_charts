@@ -3,6 +3,7 @@ import { Loader2 } from 'lucide-react';
 import { useState, useEffect, useMemo } from 'react';
 import Right from '@/assets/right.svg';
 import { JSONParse } from '@/utils';
+import { useTranslation } from 'react-i18next';
 import Down from '@/assets/down.svg';
 import Up from '@/assets/up.svg';
 import { SleepFatigueBarChart } from '@/components/charts/SleepFatigueBarChart';
@@ -26,7 +27,7 @@ const PAGE_OPTION = {
 export function SleepFatigueComparisonWidgetPage () {
   // 添加默认数据，确保页面加载时有图表显示
   const [chartConfigs, setChartConfigs] = useState<SingleBarChart[]>([] as SingleBarChart[]);
-
+  const { t } = useTranslation();
   const { onData } = useNativeBridge(PAGE_OPTION);
   useEffect(() => {
     onData(() => {
@@ -111,6 +112,7 @@ export function SleepFatigueComparisonWidgetPage () {
           dataValue={config.dataValue}
           standardValue={config.standardValue}
           barColor={config.barColor}
+          text={t('page.sleep.standard')}
         >
           {config.children}
         </SleepFatigueBarChart>
@@ -123,9 +125,13 @@ export function SleepFatigueComparisonWidgetPage () {
         {chartConfigs.length > 0 ? renderChart : <div className="w-full h-full flex justify-center items-center">
           <Loader2 className="animate-spin" />
         </div>}
-        <div className="absolute top-1/2 right-1/2 translate-y-[-25%] translate-x-[50%]">
-          <img src={Right} alt="" />
-        </div>
+       {
+          chartConfigs.length > 0 && (
+            <div className="absolute top-1/2 right-1/2 translate-y-[-25%] translate-x-[50%]">
+              <img src={Right} />
+            </div>
+          )
+        }
       </div>
     </WidgetLayout>
   );

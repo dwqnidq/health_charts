@@ -1,6 +1,5 @@
 import React, { Children } from 'react';
 import ReactECharts from 'echarts-for-react';
-import { useTranslation } from 'react-i18next';
 
 interface SleepFatigueBarChartProps {
   title: string;
@@ -8,11 +7,11 @@ interface SleepFatigueBarChartProps {
   standardValue: number;
   barColor: string;
   children: React.ReactNode;
+  text: string;
 }
 
 export function SleepFatigueBarChart (props: SleepFatigueBarChartProps) {
-  const { title, dataValue, standardValue, barColor } = props;
-  const { t } = useTranslation();
+  const { title, dataValue, standardValue, barColor,text } = props;
 
   const getEChartsOption = () => {
     return {
@@ -75,7 +74,7 @@ export function SleepFatigueBarChart (props: SleepFatigueBarChartProps) {
             label: {
               show: true,
               position: 'middle',
-              formatter: t('page.sleep.standard'),
+              formatter: text,
               color: '#999',
               fontSize: 14,
             },
