@@ -1,0 +1,11 @@
+<svg width="30" height="31" viewBox="0 0 30 31" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="30*30 icon">
+<path id="Union" d="M21.4919 13.5C21.4919 14.0523 21.9397 14.5 22.4919 14.5H27.9821C28.8458 14.5 29.3033 15.5213 28.7283 16.1658L16.2381 30.1638C15.8405 30.6094 15.1434 30.6094 14.7458 30.1638L2.25563 16.1658C1.68057 15.5213 2.13804 14.5 3.00178 14.5H8.49194C9.04423 14.5 9.49194 14.0523 9.49194 13.5V1C9.49194 0.447715 9.93966 0 10.4919 0H20.4919C21.0442 0 21.4919 0.447715 21.4919 1V13.5Z" fill="url(#paint0_linear_1223_9347)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_1223_9347" x1="28.984" y1="30.498" x2="-1.28693" y2="3.71467" gradientUnits="userSpaceOnUse">
+<stop stop-color="#8EC5FF"/>
+<stop offset="1" stop-color="#C9DEFF"/>
+</linearGradient>
+</defs>
+</svg>
