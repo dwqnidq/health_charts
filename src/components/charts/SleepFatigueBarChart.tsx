@@ -91,7 +91,7 @@ export function SleepFatigueBarChart (props: SleepFatigueBarChartProps) {
 
   return (
     <div className="w-full rounded-2xl p-5 box-border overflow-hidden">
-      <h3 className="text-lg font-medium text-gray-600 text-center mb-1">{title}</h3>
+      <h3 className="text-lg font-medium text-[#918D8AFF] text-center mb-1">{title}</h3>
       <div className=" bg-white rounded-[20px]">
         <ReactECharts option={getEChartsOption()} style={{ width: '100%', height: '100%' }} />
       </div>

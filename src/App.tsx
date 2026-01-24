@@ -42,6 +42,9 @@ import { SleepFatigueComparisonWidgetPage } from '@/pages/widget/SleepFatigueCom
 // Sleep BP Chart Widget Page
 import { SleepBPChartPage } from '@/pages/widget/SleepBPChartPage'
 
+// HR BP Comparison Widget Page
+import { HRBPComparisonWidgetPage } from '@/pages/widget/HRBPComparisonWidgetPage'
+
 // Healthy Page
 import { HealthyPage } from '@/pages/details/HealthyPage'
 
@@ -178,7 +181,10 @@ function App() {
             
             {/* Sleep BP Chart Widget */}
             <Route path="/widget/sleep-bp-chart" element={<SleepBPChartPage />} />
-
+            
+            {/* HR BP Comparison Widget */}
+            <Route path="/widget/hr-bp-comparison" element={<HRBPComparisonWidgetPage />} />
+            
             {/* 404 Fallback */}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
