@@ -30,26 +30,8 @@ export function SleepFatigueComparisonWidgetPage () {
   const { t } = useTranslation();
   const { onData } = useNativeBridge(PAGE_OPTION);
   useEffect(() => {
-    onData(() => {
+    onData((data) => {
       try {
-        const data = {
-          left: {
-            title: 'Deep sleep',
-            value: '45min',
-            barPercent: 45,
-            standardPercent: 40,
-            status: 'low',
-            statusText: 'Low',
-          },
-          right: {
-            title: 'Morning fatigue',
-            value: '',
-            barPercent: 75,
-            standardPercent: 55,
-            status: 'high',
-            statusText: 'Rise',
-          },
-        };
         let result = [];
         const newData = JSONParse(data);
         if (!newData) return;
