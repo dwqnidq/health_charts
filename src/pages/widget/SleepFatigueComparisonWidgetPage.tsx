@@ -1,0 +1,132 @@
+import { WidgetLayout } from '@/layouts/WidgetLayout';
+import { Loader2 } from 'lucide-react';
+import { useState, useEffect, useMemo } from 'react';
+import Right from '@/assets/right.svg';
+import { JSONParse } from '@/utils';
+import Down from '@/assets/down.svg';
+import Up from '@/assets/up.svg';
+import { SleepFatigueBarChart } from '@/components/charts/SleepFatigueBarChart';
+import { useNativeBridge } from '@/hooks/useNativeBridge';
+
+interface SingleBarChart {
+  title: string;
+  textValue: string;
+  status: 'high' | 'low';
+  dataValue: number;
+  standardValue: number;
+  barColor: string;
+  statusText: string;
+  children: React.ReactNode;
+}
+
+const PAGE_OPTION = {
+  pageId: 'sleep-fatigue-comparison',
+  pageName: '深度疲劳对比卡片',
+};
+export function SleepFatigueComparisonWidgetPage () {
+  // 添加默认数据，确保页面加载时有图表显示
+  const [chartConfigs, setChartConfigs] = useState<SingleBarChart[]>([] as SingleBarChart[]);
+
+  const { onData } = useNativeBridge(PAGE_OPTION);
+  useEffect(() => {
+    onData(() => {
+      try {
+        const data = {
+          left: {
+            title: 'Deep sleep',
+            value: '45min',
+            barPercent: 45,
+            standardPercent: 40,
+            status: 'low',
+            statusText: 'Low',
+          },
+          right: {
+            title: 'Morning fatigue',
+            value: '',
+            barPercent: 75,
+            standardPercent: 55,
+            status: 'high',
+            statusText: 'Rise',
+          },
+        };
+        let result = [];
+        const newData = JSONParse(data);
+        if (!newData) return;
+        newData.left.children = (
+          <div className="flex justify-center items-center">
+            <span className={`text-2xl font-bold text-[#589EFFFF]`}>{newData.left.value} </span>
+            {newData.left.status === 'low' ? <img src={Down} className="mx-6" alt="" /> : ''}
+            <span className={`text-2xl font-bold text-[#589EFFFF]`}>
+              {' '}
+              {newData.left.statusText}
+            </span>
+          </div>
+        );
+        newData.right.children = (
+          <div className="flex justify-center items-center">
+            <span className={`text-2xl font-bold text-[${newData.right.barColor}]`}>
+              {newData.right.value}
+            </span>
+            {newData.right.status === 'high' ? <img src={Up} className="mx-6" alt="" /> : ' '}
+            <span className={`text-2xl font-bold text-[#FB6262FF]`}>
+              {' '}
+              {newData.right.statusText}
+            </span>
+          </div>
+        );
+        result.push(
+          {
+            title: newData.left.title,
+            textValue: newData.left.value,
+            status: newData.left.status,
+            dataValue: newData.left.barPercent,
+            standardValue: newData.left.standardPercent,
+            barColor: '#a0c4ff',
+            statusText: newData.left.statusText,
+            children: newData.left.children,
+          },
+          {
+            title: newData.right.title,
+            textValue: newData.right.value,
+            status: newData.right.status,
+            dataValue: newData.right.barPercent,
+            standardValue: newData.right.standardPercent,
+            barColor: '#ffadad',
+            statusText: newData.right.statusText,
+            children: newData.right.children,
+          },
+        );
+        setChartConfigs(result);
+      } catch (error) {
+        console.log('errpr', error)
+      }
+    });
+  }, [onData]);
+
+  const renderChart = useMemo(() => {
+    return chartConfigs.map((config, index) => (
+      <div key={index} className="w-full">
+        <SleepFatigueBarChart
+          title={config.title}
+          dataValue={config.dataValue}
+          standardValue={config.standardValue}
+          barColor={config.barColor}
+        >
+          {config.children}
+        </SleepFatigueBarChart>
+      </div>
+    ));
+  }, [chartConfigs]);
+  return (
+    <WidgetLayout>
+      <div className="flex min-h-[100px] relative justify-between items-center gap-8 p-5 w-full border border-black">
+        {chartConfigs.length > 0 ? renderChart : <div className="w-full h-full flex justify-center items-center">
+          <Loader2 className="animate-spin" />
+        </div>}
+        <div className="absolute top-1/2 right-1/2 translate-y-[-25%] translate-x-[50%]">
+          <img src={Right} alt="" />
+        </div>
+      </div>
+    </WidgetLayout>
+  );
+}
