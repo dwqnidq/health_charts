@@ -39,6 +39,9 @@ import { NutritionIntakeWidgetPage } from '@/pages/widget/NutritionIntakeWidgetP
 // Sleep Fatigue Comparison Widget Page
 import { SleepFatigueComparisonWidgetPage } from '@/pages/widget/SleepFatigueComparisonWidgetPage'
 
+// Sleep BP Chart Widget Page
+import { SleepBPChartPage } from '@/pages/widget/SleepBPChartPage'
+
 // Healthy Page
 import { HealthyPage } from '@/pages/details/HealthyPage'
 
@@ -173,6 +176,9 @@ function App() {
             {/* Sleep Fatigue Comparison Widget */}
             <Route path="/widget/sleep-fatigue-comparison" element={<SleepFatigueComparisonWidgetPage />} />
             
+            {/* Sleep BP Chart Widget */}
+            <Route path="/widget/sleep-bp-chart" element={<SleepBPChartPage />} />
+
             {/* 404 Fallback */}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

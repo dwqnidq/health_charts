@@ -57,6 +57,7 @@ export function HomePage() {
         { path: '/widget/vital-signs', label: '体征指标卡片 Widget', icon: FileText, color: EMOTION_COLOR, alphaColor: EMOTION_COLOR_ALPHA },
         { path: '/widget/nutrition-intake', label: '营养摄入卡片 Widget', icon: FileText, color: EMOTION_COLOR, alphaColor: EMOTION_COLOR_ALPHA },
         { path: '/widget/sleep-fatigue-comparison', label: '深度疲劳对比卡片 Widget', icon: FileText, color: EMOTION_COLOR, alphaColor: EMOTION_COLOR_ALPHA },
+        { path: '/widget/sleep-bp-chart', label: '睡眠血压关系图表 Widget', icon: FileText, color: EMOTION_COLOR, alphaColor: EMOTION_COLOR_ALPHA },
       ],
     },
   ]
