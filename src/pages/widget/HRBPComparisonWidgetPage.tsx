@@ -31,26 +31,8 @@ export function HRBPComparisonWidgetPage () {
   const { t } = useTranslation();
   const { onData } = useNativeBridge(PAGE_OPTION);
   useEffect(() => {
-    onData(() => {
+    onData((data) => {
       try {
-        const data = {
-          left: {
-            title: 'Heart Rate',
-            value: '45min',
-            barPercent: 45,
-            standardPercent: 40,
-            status: 'low',
-            statusText: 'Low',
-          },
-          right: {
-            title: 'Blood Pressure',
-            value: '',
-            barPercent: 75,
-            standardPercent: 55,
-            status: 'high',
-            statusText: 'Rise',
-          },
-        };
         let result = [];
         const newData = JSONParse(data);
         if (!newData) return;
@@ -101,7 +83,6 @@ export function HRBPComparisonWidgetPage () {
         console.log('errpr', error)
       }
     });
-    
   }, [onData]);
 
   const renderChart = useMemo(() => {
