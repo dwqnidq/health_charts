@@ -4,6 +4,7 @@ import SodiumIntakeChart from '@/components/charts/SodiumIntakeChart';
 import { WidgetLayout } from '@/layouts/WidgetLayout';
 import bp2 from '@/assets/bp2.svg';
 import right from '@/assets/right.svg';
+import { Loader2 } from 'lucide-react';
 
 const PAGE_OPTION = {
   pageId: 'sodium-intake-chart',
@@ -26,7 +27,7 @@ export function SodiumIntakeWidgetPage () {
       try {
         const newData = JSON.parse(data as string) as ChartData
         if (!newData) {
-          return;
+          return; 
         }
         setChartData(newData)
       } catch (err) {
@@ -37,8 +38,8 @@ export function SodiumIntakeWidgetPage () {
 
   return (
     <WidgetLayout>
-      <div className="w-full">
-        <SodiumIntakeChart value={chartData.hrValue} max={chartData.max} label={chartData.hrLabel}>
+      <div className={`w-full ${chartData.hrValue ? '' : 'flex items-center justify-center'}`}>
+       {chartData.hrValue ? <SodiumIntakeChart value={chartData.hrValue} max={chartData.max} label={chartData.hrLabel}>
           <div className=" shrink-0 flex flex-col items-center justify-center relative">
             <div>
               <img src={bp2} />
@@ -49,7 +50,7 @@ export function SodiumIntakeWidgetPage () {
             </div>
           </div>
           <img src={right} className="absolute top-[50%] left-[50%]" />
-        </SodiumIntakeChart>
+        </SodiumIntakeChart> : <Loader2 className="animate-spin" />}
       </div>
     </WidgetLayout>
 
