@@ -11,7 +11,17 @@
     "bpTrendWidget": "BP Trend Widget",
     "spo2TrendWidget": "SpO2 Trend Widget",
     "hrTrendWidget": "HR Trend Widget",
-    "glucoseTrendWidget": "Glucose Trend Widget"
+    "glucoseTrendWidget": "Glucose Trend Widget",
+    "musicRecommendation": "Music Recommendation Widget",
+    "questionnaire": "Questionnaire Widget",
+    "sodiumIntakeWidget": "Sodium Intake Widget",
+    "hrBpWidget": "HR BP Widget",
+    "sleepBpWidget": "Sleep BP Widget",
+    "deepTirednessWidget": "Deep Tiredness Widget",
+    "nutritionIntake": "Nutrition Intake Widget",
+    "vitalsSigns": "Vitals Signs Widget",
+    "weeklyHealthyScore": "Weekly Healthy Score Widget",
+    "sleepScore": "Sleep Score Widget"
   },
   "home": {
     "title": "Health Vitals",

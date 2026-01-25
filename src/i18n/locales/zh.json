@@ -11,7 +11,17 @@
     "bpTrendWidget": "血压趋势组件",
     "spo2TrendWidget": "血氧趋势组件",
     "hrTrendWidget": "心率趋势组件",
-    "glucoseTrendWidget": "血糖趋势组件"
+    "glucoseTrendWidget": "血糖趋势组件",
+    "musicRecommendation": "音乐推荐",
+    "questionnaire": "问卷",
+    "sodiumIntakeWidget": "钠摄入图表",
+    "hrBpWidget": "心率血压图表",
+    "sleepBpWidget": "睡眠血压图表",
+    "deepTirednessWidget": "深度疲劳对比图表",
+    "nutritionIntake": "营养摄入卡片",
+    "vitalsSigns": "体征指标卡片",
+    "weeklyHealthyScore": "周报健康得分",
+    "sleepScore": "睡眠评分"
   },
   "home": {
     "title": "健康指标",
