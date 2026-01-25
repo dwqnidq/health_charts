@@ -1,0 +1,22 @@
+<svg width="170" height="171" viewBox="0 0 170 171" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="30*30 icon">
+<g id="trend">
+<rect id="trend2" opacity="0.5" x="144.749" y="77.6777" width="10" height="25" rx="5" transform="rotate(135 144.749 77.6777)" fill="#FF9192"/>
+</g>
+<path id="Union" opacity="0.5" d="M12.5 45C19.4036 45 25 50.5964 25 57.5V77.5C25 82.6253 21.914 87.0268 17.5 88.9561V145C17.5 150.523 21.9772 155 27.5 155H80C85.5229 155 90 150.523 90 145V132.5H100V145C100 156.046 91.0457 165 80 165H27.5C16.4543 165 7.5 156.046 7.5 145V88.9561C3.08599 87.0268 0 82.6253 0 77.5V57.5C5.15406e-07 50.5964 5.59644 45 12.5 45Z" fill="#FF9192"/>
+<g id="trend_2">
+<path id="trend1" d="M140 0C148.284 0 155 6.71573 155 15V42.498C148.732 37.7902 140.942 35 132.5 35C111.789 35 95 51.7893 95 72.5C95 93.2107 111.789 110 132.5 110C140.942 110 148.732 107.209 155 102.501V125C155 133.284 148.284 140 140 140H50C41.7157 140 35 133.284 35 125V15C35 6.71573 41.7157 0 50 0H140Z" fill="url(#paint0_linear_1218_8112)"/>
+</g>
+<circle id="Ellipse" cx="132.5" cy="72.5" r="30" stroke="url(#paint1_linear_1218_8112)" stroke-width="15"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_1218_8112" x1="35" y1="0" x2="173.353" y2="118.588" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFA2A2"/>
+<stop offset="1" stop-color="#FB2C36"/>
+</linearGradient>
+<linearGradient id="paint1_linear_1218_8112" x1="95" y1="35" x2="170" y2="110" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFA2A2"/>
+<stop offset="1" stop-color="#FB2C36"/>
+</linearGradient>
+</defs>
+</svg>

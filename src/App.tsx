@@ -44,6 +44,8 @@ import { SleepBPChartPage } from '@/pages/widget/SleepBPChartPage'
 
 // HR BP Comparison Widget Page
 import { HRBPComparisonWidgetPage } from '@/pages/widget/HRBPComparisonWidgetPage'
+// Sodium Intake Chart Widget Page
+import { SodiumIntakeWidgetPage } from '@/pages/widget/SodiumIntakeWidgetPage'
 
 // Healthy Page
 import { HealthyPage } from '@/pages/details/HealthyPage'
@@ -185,6 +187,9 @@ function App() {
             {/* HR BP Comparison Widget */}
             <Route path="/widget/hr-bp-comparison" element={<HRBPComparisonWidgetPage />} />
             
+            {/* Sodium Intake Chart Widget */}
+            <Route path="/widget/sodium-intake-chart" element={<SodiumIntakeWidgetPage />} />
+
             {/* 404 Fallback */}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

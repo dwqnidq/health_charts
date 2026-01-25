@@ -59,6 +59,7 @@ export function HomePage() {
         { path: '/widget/sleep-fatigue-comparison', label: '深度疲劳对比卡片 Widget', icon: FileText, color: EMOTION_COLOR, alphaColor: EMOTION_COLOR_ALPHA },
         { path: '/widget/sleep-bp-chart', label: '睡眠血压关系图表 Widget', icon: FileText, color: EMOTION_COLOR, alphaColor: EMOTION_COLOR_ALPHA },
         { path: '/widget/hr-bp-comparison', label: '心率血压对比图表 Widget', icon: FileText, color: EMOTION_COLOR, alphaColor: EMOTION_COLOR_ALPHA },
+        { path: '/widget/sodium-intake-chart', label: '钠摄入图表 Widget', icon: FileText, color: EMOTION_COLOR, alphaColor: EMOTION_COLOR_ALPHA },
       ],
     },
   ]
