@@ -29,28 +29,14 @@ import { SodiumBPWidgetPage } from '@/pages/widget/dialog/SodiumBPWidgetPage'
 // Questionnaire Widget Page
 import { QuestionnaireWidgetPage } from '@/pages/widget/QuestionnaireWidgetPage'
 
-// Sleep Score Widget Page
-import { SleepScoreWidgetPage } from '@/pages/widget/SleepScoreWidgetPage'
-
 // Weekly Health Score Widget Page
 import { WeeklyHealthScorePage } from '@/pages/widget/WeeklyHealthScorePage'
-
-// Vital Signs Widget Page
-import { VitalSignsWidgetPage } from '@/pages/widget/VitalSignsWidgetPage'
-
-// Nutrition Intake Widget Page
-import { NutritionIntakeWidgetPage } from '@/pages/widget/NutritionIntakeWidgetPage'
-
-// Sleep Fatigue Comparison Widget Page
-import { SleepFatigueComparisonWidgetPage } from '@/pages/widget/SleepFatigueComparisonWidgetPage'
 
 // Sleep BP Chart Widget Page
 import { SleepBPChartPage } from '@/pages/widget/SleepBPChartPage'
 
 // HR BP Comparison Widget Page
 import { HRBPComparisonWidgetPage } from '@/pages/widget/HRBPComparisonWidgetPage'
-// Sodium Intake Chart Widget Page
-import { SodiumIntakeWidgetPage } from '@/pages/widget/SodiumIntakeWidgetPage'
 
 // Healthy Page
 import { HealthyPage } from '@/pages/details/HealthyPage'
@@ -184,31 +170,16 @@ function App() {
             <Route path="/widget/type-6" element={<SodiumBPWidgetPage />} />
 
             {/* Questionnaire Widget */}
-            <Route path="/widget/questionnaire" element={<QuestionnaireWidgetPage />} />
-
-            {/* Sleep Score Widget */}
-            <Route path="/widget/sleep-score" element={<SleepScoreWidgetPage />} />
+            <Route path="/widget/type-7" element={<QuestionnaireWidgetPage />} />
 
             {/* Weekly Health Score Widget */}
-            <Route path="/widget/weekly-health-score" element={<WeeklyHealthScorePage />} />
-            
-            {/* Vital Signs Widget */}
-            <Route path="/widget/vital-signs" element={<VitalSignsWidgetPage />} />
-
-            {/* Nutrition Intake Widget */}
-            <Route path="/widget/nutrition-intake" element={<NutritionIntakeWidgetPage />} />
+            <Route path="/widget/type-8" element={<WeeklyHealthScorePage />} />
             
             {/* Sleep Fatigue Comparison Widget */}
-            <Route path="/widget/sleep-fatigue-comparison" element={<SleepFatigueComparisonWidgetPage />} />
-            
-            {/* Sleep BP Chart Widget */}
-            <Route path="/widget/sleep-bp-chart" element={<SleepBPChartPage />} />
+            <Route path="/widget/type-9" element={<SleepFatigueComparisonWidgetPage />} />
             
             {/* HR BP Comparison Widget */}
-            <Route path="/widget/hr-bp-comparison" element={<HRBPComparisonWidgetPage />} />
-            
-            {/* Sodium Intake Chart Widget */}
-            <Route path="/widget/sodium-intake-chart" element={<SodiumIntakeWidgetPage />} />
+            <Route path="/widget/type-10" element={<SleepBPChartPage />} />
 
             {/* 404 Fallback */}
             <Route path="*" element={<Navigate to="/" replace />} />

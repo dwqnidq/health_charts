@@ -55,7 +55,7 @@ export function HomePage() {
         { path: '/widget/type-7', label: t('nav.questionnaire'), icon: FileText, color: EMOTION_COLORS.primary, alphaColor: EMOTION_COLORS.alpha, type: 7 },
         { path: '/widget/type-8', label: t('nav.weeklyHealthyScore'), icon: FileText, color: EMOTION_COLORS.primary, alphaColor: EMOTION_COLORS.alpha, type: 8 },
         { path: '/widget/type-9', label: t('nav.deepTirednessWidget'), icon: FileText, color: EMOTION_COLORS.primary, alphaColor: EMOTION_COLORS.alpha, type: 9 },
-        { path: '/widget/type-10', label: t('nav.hrBpWidget'), icon: FileText, color: EMOTION_COLORS.primary, alphaColor: EMOTION_COLORS.alpha, type: 10 },
+        { path: '/widget/type-10', label: t('nav.sleepBpWidget'), icon: FileText, color: EMOTION_COLORS.primary, alphaColor: EMOTION_COLORS.alpha, type: 10 },
       ],
     },
   ]
