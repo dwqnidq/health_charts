@@ -12,15 +12,15 @@ interface BottmCardProps {
 	hexColor: string;
 	text: string;
 	type: string;
-	time: number;
+	time: number | string;
 }
 
 interface HealthInfo {
 	score: number;
-	tags: string[];
+	tags: { text: string }[];
 	sleepTime: number;
-	frequency: number;
-	calorie: number;
+	frequency: number | string;
+	calorie: number | string;
 	weeklySummaryText: string;
 }
 
@@ -46,11 +46,11 @@ function getIcon(type: string) {
 }
 
 // 根据type和text返回对应的时间或次数
-function getTypeTime(type: string, time: number) {
+function getTypeTime(type: string, time: number | string) {
 	switch (type) {
 		case 'sleep':
-			const hours = Math.floor(time / 60);
-			const minutes = time % 60;
+			const hours = Math.floor((time as number) / 60);
+			const minutes = (time as number) % 60;
 			return (
 				<>
 					<div>
@@ -127,6 +127,20 @@ export function WeeklyHealthScorePage() {
 				console.error('未知数据格式:', data);
 			}
 		});
+
+		const result = {
+    "score": 92,
+    "sleepTime": 300,
+    "calorie": "2,300",
+	  "frequency": "3",
+    "weeklySummaryText": "Week 42 Summary",
+    "tags": [
+      { "text": "5 days to reach target" },
+      { "text": "12 points higher than last week" }
+    ],
+
+  }
+	setHealthData(result as HealthInfo);
 	}, [onData]);
 
 	return (
@@ -146,14 +160,12 @@ export function WeeklyHealthScorePage() {
 										{t('page.weeklyHealth.weeklyHealthScore')}
 									</span>
 								</div>
-								<div
-									style={{
-										display: healthData.weeklySummaryText ? 'block' : 'none',
-									}}
+								{healthData.weeklySummaryText && (
+									<div
 									className="h-13.5 w-66 p-6 text-[24px] flex justify-center items-center rounded-[18px] bg-[#fca863] text-white border border-white"
 								>
 									{healthData?.weeklySummaryText || ''}
-								</div>
+								</div>)}
 							</div>
 							{/* 分数展示 */}
 							<div>
@@ -167,9 +179,9 @@ export function WeeklyHealthScorePage() {
 								{healthData?.tags?.map((tag) => (
 									<span
 										className="w-75 h-13.5 px-6 py-4.5 text-white bg-[#fca863] rounded-[18px] mr-2.5 text-[24px]"
-										key={tag}
+										key={tag.text}
 									>
-										{tag}
+										{tag.text}
 									</span>
 								))}
 							</div>
